@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>全臺南迷客夏 GMB 外帶/外送查核</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Google 商家資料人工稽核工具</p>
+        <h1>全臺南迷客夏 GMB 外帶/外送查核</h1>
+        <p class="intro">以公開頁面建立門市與供應商證據清單，GMB 外帶/外送欄位保留人工確認狀態，避免把平台店頁誤判為 Google 商家服務項目。</p>
+      </div>
+      <div class="source-card">
+        <span>最後資料整理</span>
+        <strong id="last-updated">-</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="摘要統計">
+        <div class="metric">
+          <span>資料列</span>
+          <strong id="metric-total">0</strong>
+        </div>
+        <div class="metric">
+          <span>待人工稽核</span>
+          <strong id="metric-pending">0</strong>
+        </div>
+        <div class="metric">
+          <span>有平台證據</span>
+          <strong id="metric-platform">0</strong>
+        </div>
+        <div class="metric">
+          <span>需補地址</span>
+          <strong id="metric-address">0</strong>
+        </div>
+      </section>
+
+      <section class="filters" aria-label="篩選工具">
+        <label>
+          關鍵字
+          <input id="search" type="search" placeholder="店名、地址、備註">
+        </label>
+        <label>
+          行政區
+          <select id="district-filter"></select>
+        </label>
+        <label>
+          GMB 外帶
+          <select id="takeout-filter"></select>
+        </label>
+        <label>
+          GMB 外送
+          <select id="delivery-filter"></select>
+        </label>
+        <label>
+          供應商
+          <select id="supplier-filter"></select>
+        </label>
+        <button id="reset-filters" type="button">重設</button>
+      </section>
+
+      <section class="table-section" aria-label="門市資料">
+        <div class="table-toolbar">
+          <p><strong id="visible-count">0</strong> 筆符合目前篩選</p>
+          <p class="hint">GMB 外帶/外送請點開 GMB 後人工確認，再回填資料檔。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>店家</th>
+                <th>區域 / 地址</th>
+                <th>GMB 狀態</th>
+                <th>外送供應商</th>
+                <th>證據連結</th>
+                <th>資料狀態</th>
+              </tr>
+            </thead>
+            <tbody id="store-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="notes" aria-label="判定規則">
+        <h2>判定規則</h2>
+        <p>GMB 外帶與外送欄位只接受「有、無、未標示、待確認」。Uber Eats 或 foodpanda 店頁只代表平台證據，不能直接推論 GMB 外送為有。</p>
+        <p>資料來源包含迷客夏官網門市頁、Google Maps 搜尋連結、Uber Eats 台南品牌頁與 foodpanda 迷客夏連鎖/個別店頁。此第一版不使用 Google Places API。</p>
+      </section>
+    </main>
+
+    <script src="stores-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
